@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+Debug
+.vs
+Debug FB2k
+Release
+Release FB2K
