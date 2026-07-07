@@ -6,4 +6,7 @@
     <LocalDebuggerEnvironment>PATH=$(TargetDir);$(PATH)</LocalDebuggerEnvironment>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
+  <PropertyGroup>
+    <RESOURCE_FILE>foo_cache.rc</RESOURCE_FILE>
+  </PropertyGroup>
 </Project>

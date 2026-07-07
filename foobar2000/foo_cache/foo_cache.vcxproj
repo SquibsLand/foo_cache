@@ -345,6 +345,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="cache_input.h" />
+    <ClInclude Include="preferences.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="stdafx.h" />
   </ItemGroup>

@@ -54,11 +54,8 @@ IDD_MYPREFERENCES DIALOGEX 0, 0, 332, 288
 STYLE DS_SETFONT | WS_CHILD
 FONT 8, "Microsoft Sans Serif", 400, 0, 0x0
 BEGIN
-    RTEXT           "Bogo setting 1:",IDC_STATIC,44,60,59,8
-    EDITTEXT        IDC_BOGO1,104,58,40,12,ES_AUTOHSCROLL | ES_NUMBER
-    RTEXT           "Bogo setting 2:",IDC_STATIC,44,82,59,8
-    EDITTEXT        IDC_BOGO2,104,80,40,12,ES_AUTOHSCROLL | ES_NUMBER
-    LTEXT           "This is a sample preferences page with meaningless settings.",IDC_STATIC,52,24,204,8
+    LTEXT           "Configuration for Loading and Saving cached files",IDC_STATIC,52,24,204,8
+    CONTROL         "Enable Caching",IDC_ENABLE_CACHING,"Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,52,37,64,10
 END
 
 IDD_PLAYBACK_STATE DIALOGEX 0, 0, 260, 95
@@ -196,6 +193,11 @@ BEGIN
 END
 
 IDD_LISTCONTROL_DEMO AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_MYPREFERENCES AFX_DIALOG_LAYOUT
 BEGIN
     0
 END

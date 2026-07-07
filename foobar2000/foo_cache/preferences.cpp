@@ -2,7 +2,7 @@
 
 #include <helpers/advconfig_impl.h>
 #include <SDK/cfg_var.h>
-
+#include "preferences.h"
 #ifdef _WIN32
 #include "resource.h"
 #include <helpers/atl-misc.h>
@@ -18,57 +18,22 @@
 // That's all.
 
 
-// These GUIDs identify the variables within our component's configuration file.
-static constexpr GUID guid_cfg_bogoSetting1 = { 0xbd5c777, 0x735c, 0x440d, { 0x8c, 0x71, 0x49, 0xb6, 0xac, 0xff, 0xce, 0xb8 } };
-static constexpr GUID guid_cfg_bogoSetting2 = { 0x752f1186, 0x9f61, 0x4f91, { 0xb3, 0xee, 0x2f, 0x25, 0xb1, 0x24, 0x83, 0x5d } };
+static constexpr GUID guid_cfg_enable_caching = { 0x43e6734c, 0x9840, 0x46cb, { 0xbe, 0xf5, 0x94, 0xcf, 0x56, 0x78, 0xf8, 0x23 } };
 
-// This GUID identifies our Advanced Preferences branch (replace with your own when reusing code).
+
 static constexpr GUID guid_advconfig_branch = { 0x28564ced, 0x4abf, 0x4f0c, { 0xa4, 0x43, 0x98, 0xda, 0x88, 0xe2, 0xcd, 0x39 } };
-// This GUID identifies our Advanced Preferences setting (replace with your own when reusing code) as well as this setting's storage within our component's configuration file.
-static constexpr GUID guid_cfg_bogoSetting3 = { 0xf7008963, 0xed60, 0x4084, { 0xa8, 0x5d, 0xd1, 0xcd, 0xc5, 0x51, 0x22, 0xca } };
-static constexpr GUID guid_cfg_bogoSetting4 = { 0x99e206f8, 0xd7be, 0x47e6, { 0xb5, 0xfe, 0xf4, 0x41, 0x5f, 0x6c, 0x16, 0xed } };
-static constexpr GUID guid_cfg_bogoSetting5 = { 0x7369ad25, 0x9e81, 0x4e2f, { 0x8b, 0xe7, 0x95, 0xcb, 0x81, 0x99, 0x9b, 0x1b } };
 
-static constexpr GUID guid_cfg_bogoRadio = { 0x4c18b9ab, 0xf823, 0x4d05, { 0xb6, 0x18, 0x14, 0xb9, 0x4c, 0xad, 0xa2, 0xaa } };
-static constexpr GUID guid_cfg_bogoRadio1 = { 0xdd0a3a95, 0x1546, 0x4f25, { 0xa6, 0x8c, 0x23, 0xcf, 0x3d, 0xa5, 0x8f, 0x59 } };
-static constexpr GUID guid_cfg_bogoRadio2 = { 0xc35e1689, 0xb96f, 0x4bf4, { 0x95, 0xfb, 0xb7, 0x8e, 0x83, 0xc5, 0x2c, 0x7d } };
-static constexpr GUID guid_cfg_bogoRadio3 = { 0x790fe179, 0x9908, 0x47e2, { 0x9f, 0xde, 0xce, 0xe1, 0x3f, 0x9a, 0xfc, 0x5b } };
 
 // defaults
-constexpr int default_cfg_bogo1 = 1337,
-	default_cfg_bogo2 = 666,
-	default_cfg_bogo3 = 42;
-
-static constexpr char default_cfg_bogo4[] = "foobar";
-static constexpr bool default_cfg_bogo5 = false;
+constexpr bool default_cfg_enable_caching = true;
 
 // Advanced preferences order
 enum {
-	order_bogo3,
-	order_bogo4,
-	order_bogo5,
-	order_bogoRadio
+	order_enable_caching
 };
 
-enum {
-	order_bogoRadio1,
-	order_bogoRadio2,
-	order_bogoRadio3,
-};
-
-namespace foo_cache { // accessed also from Mac specific code hence not static
-    cfg_uint cfg_bogoSetting1(guid_cfg_bogoSetting1, default_cfg_bogo1), cfg_bogoSetting2(guid_cfg_bogoSetting2, default_cfg_bogo2);
-}
-using namespace foo_cache;
-
-static advconfig_branch_factory g_advconfigBranch("Sample Component", guid_advconfig_branch, advconfig_branch::guid_branch_tools, 0);
-static advconfig_integer_factory cfg_bogoSetting3("Bogo setting 3","foo_cache.bogo3", guid_cfg_bogoSetting3, guid_advconfig_branch, order_bogo3, default_cfg_bogo3, 0 /*minimum value*/, 9999 /*maximum value*/);
-static advconfig_string_factory cfg_bogoSetting4("Bogo setting 4", "foo_cache.bogo4", guid_cfg_bogoSetting4, guid_advconfig_branch, order_bogo4, default_cfg_bogo4);
-static advconfig_checkbox_factory cfg_bogoSetting5("Bogo setting 5", "foo_cache.bogo5", guid_cfg_bogoSetting5, guid_advconfig_branch, order_bogo5, default_cfg_bogo5);
-static advconfig_branch_factory cfg_bogoRadioBranch("Bogo radio", guid_cfg_bogoRadio, guid_advconfig_branch, order_bogoRadio);
-static advconfig_radio_factory cfg_bogoRadio1("Radio 1", "foo_cache.bogoRaidio.1", guid_cfg_bogoRadio1, guid_cfg_bogoRadio, order_bogoRadio1, true);
-static advconfig_radio_factory cfg_bogoRadio2("Radio 2", "foo_cache.bogoRaidio.2", guid_cfg_bogoRadio2, guid_cfg_bogoRadio, order_bogoRadio2, false);
-static advconfig_radio_factory cfg_bogoRadio3("Radio 3", "foo_cache.bogoRaidio.3", guid_cfg_bogoRadio3, guid_cfg_bogoRadio, order_bogoRadio3, false);
+static advconfig_branch_factory g_advconfigBranch("Caching", guid_advconfig_branch, advconfig_branch::guid_branch_tools, 0);
+static advconfig_checkbox_factory cfg_enable_caching("Enabled","foo_cache.enabled ", guid_cfg_enable_caching, guid_advconfig_branch, 0, default_cfg_enable_caching);
 
 #ifdef _WIN32
 class CMyPreferences : public CDialogImpl<CMyPreferences>, public preferences_page_instance {
@@ -110,9 +75,11 @@ BOOL CMyPreferences::OnInitDialog(CWindow, LPARAM) {
 	// Enable dark mode
 	// One call does it all, applies all relevant hacks automatically
 	m_dark.AddDialogWithControls(*this);
+	CheckDlgButton(
+		IDC_ENABLE_CACHING,
+		cfg_enable_caching.get() ? BST_CHECKED : BST_UNCHECKED
+	);
 
-	SetDlgItemInt(IDC_BOGO1, (UINT) cfg_bogoSetting1, FALSE);
-	SetDlgItemInt(IDC_BOGO2, (UINT) cfg_bogoSetting2, FALSE);
 	return FALSE;
 }
 
@@ -129,22 +96,28 @@ t_uint32 CMyPreferences::get_state() {
 }
 
 void CMyPreferences::reset() {
-	SetDlgItemInt(IDC_BOGO1, default_cfg_bogo1, FALSE);
-	SetDlgItemInt(IDC_BOGO2, default_cfg_bogo2, FALSE);
+	CheckDlgButton(
+		IDC_ENABLE_CACHING,
+		default_cfg_enable_caching ? BST_CHECKED : BST_UNCHECKED
+	);
 	OnChanged();
 }
 
 void CMyPreferences::apply() {
-	cfg_bogoSetting1 = GetDlgItemInt(IDC_BOGO1, NULL, FALSE);
-	cfg_bogoSetting2 = GetDlgItemInt(IDC_BOGO2, NULL, FALSE);
+	cfg_enable_caching.set(IsDlgButtonChecked(IDC_ENABLE_CACHING) == BST_CHECKED);
 	
 	OnChanged(); //our dialog content has not changed but the flags have - our currently shown values now match the settings so the apply button can be disabled
 }
 
 bool CMyPreferences::HasChanged() {
 	//returns whether our dialog content is different from the current configuration (whether the apply button should be enabled or not)
-	return GetDlgItemInt(IDC_BOGO1, NULL, FALSE) != cfg_bogoSetting1 || GetDlgItemInt(IDC_BOGO2, NULL, FALSE) != cfg_bogoSetting2;
+
+	bool caching_dlg = (IsDlgButtonChecked(IDC_ENABLE_CACHING) == BST_CHECKED);
+	bool caching_cfg = cfg_enable_caching.get();
+
+	return caching_dlg != caching_cfg;
 }
+
 void CMyPreferences::OnChanged() {
 	//tell the host that our state has changed to enable/disable the apply button appropriately.
 	m_callback->on_state_changed();
@@ -153,10 +126,9 @@ void CMyPreferences::OnChanged() {
 class preferences_page_myimpl : public preferences_page_impl<CMyPreferences> {
 	// preferences_page_impl<> helper deals with instantiation of our dialog; inherits from preferences_page_v3.
 public:
-	const char * get_name() {return "Sample Component";}
+	const char * get_name() {return "Caching";}
 	GUID get_guid() {
-		// This is our GUID. Replace with your own when reusing the code.
-		return GUID { 0x7702c93e, 0x24dc, 0x48ed, { 0x8d, 0xb1, 0x3f, 0x27, 0xb3, 0x8c, 0x7c, 0xc9 } };
+		return GUID { 0x3f268432, 0x4d4d, 0x4162, { 0xa1, 0xcd, 0xc, 0xba, 0x73, 0xe, 0x28, 0xf9 } };
 	}
 	GUID get_parent_guid() {return guid_tools;}
 };
@@ -164,3 +136,6 @@ public:
 static preferences_page_factory_t<preferences_page_myimpl> g_preferences_page_myimpl_factory;
 #endif // _WIN32
 
+bool is_caching_enabled() {
+	return cfg_enable_caching.get();
+}

@@ -5,10 +5,10 @@ namespace {
     class myinitquit : public initquit {
     public:
         void on_init() {
-            console::print("Sample component: on_init()");
+            console::print("Caching: on_init()");
         }
         void on_quit() {
-            console::print("Sample component: on_quit()");
+            console::print("Caching: on_quit()");
         }
     };
 
