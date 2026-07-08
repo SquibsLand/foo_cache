@@ -14,6 +14,26 @@ static bool check_with_config() {
 static bool use_cached() {
 	return check_with_config();
 }
+
+pfc::string8 path_to_cache(pfc::string8 path) {
+	const pfc::string8 cache_dir = get_cache_directory();
+
+	return "TODO";
+}
+
+pfc::string8 cache_input::find_cache(metadb_handle_ptr handle, bool* exists)
+{
+	pfc::string8 filename;
+	filename = handle->get_path();
+
+	return cache_input::find_cache(filename, exists);
+}
+
+pfc::string8 cache_input::find_cache(pfc::string8 path, bool* exists)
+{
+	return "TODO";
+}
+
 bool cache_input::is_our_content_type(const char* p_content_type) {
 
 	return true;

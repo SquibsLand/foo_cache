@@ -335,7 +335,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="cache_download.cpp" />
     <ClCompile Include="cache_input.cpp" />
+    <ClCompile Include="contextmenu.cpp" />
     <ClCompile Include="initquit.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PCH.cpp">
@@ -344,6 +346,7 @@
     <ClCompile Include="preferences.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="cache_download.h" />
     <ClInclude Include="cache_input.h" />
     <ClInclude Include="preferences.h" />
     <ClInclude Include="resource.h" />

@@ -9,6 +9,8 @@
 #define IDD_LISTCONTROL_DEMO            107
 #define IDI_ICON1                       109
 #define IDD_MYPREFERENCES               148
+#define IDD_CACHING                     148
+#define IDD_CACHING_DOWNLOADS           149
 #define IDC_BOGO1                       1001
 #define IDC_BOGO2                       1002
 #define IDC_PATTERN                     1002
@@ -33,15 +35,15 @@
 #define IDC_LIST1                       1019
 #define IDC_LIST                        1019
 #define IDC_HEADER                      1020
-#define IDC_CHECK1                      1021
+#define IDC_CACHING_DIR                 1023
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        111
+#define _APS_NEXT_RESOURCE_VALUE        113
 #define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1022
+#define _APS_NEXT_CONTROL_VALUE         1024
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif
