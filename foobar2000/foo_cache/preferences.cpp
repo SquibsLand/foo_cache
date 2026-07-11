@@ -42,14 +42,7 @@ static const GUID guid_cfg_caching_directory = { 0xe5faad75, 0xfbe, 0x4327, { 0x
 // Defaults
 static pfc::string8 get_default_caching_dir()
 {
-	pfc::string8 path = core_api::get_profile_path();
-
-	if (!path.is_empty() && path[path.length() - 1] != '\\')
-		path << "\\";
-
-	path << "caching\\";
-	console::info(path);
-	return path;
+	return Paths::getCacheDirectory();
 }
 
 // Advanced preferences order

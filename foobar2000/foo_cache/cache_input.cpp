@@ -15,23 +15,39 @@ static bool use_cached() {
 	return check_with_config();
 }
 
-pfc::string8 path_to_cache(pfc::string8 path) {
-	const pfc::string8 cache_dir = get_cache_directory();
+String path_to_cache(String path) {
+	const String cache_dir = get_cache_directory();
 
 	return "TODO";
 }
 
-pfc::string8 cache_input::find_cache(metadb_handle_ptr handle, bool* exists)
+Nullable<CachedItem> cache_input::find_cache(metadb_handle_ptr handle)
 {
-	pfc::string8 filename;
+	String filename;
 	filename = handle->get_path();
 
-	return cache_input::find_cache(filename, exists);
+	return cache_input::find_cache(filename);
 }
 
-pfc::string8 cache_input::find_cache(pfc::string8 path, bool* exists)
+Nullable<CachedItem> cache_input::find_cache(const String path)
 {
-	return "TODO";
+	Nullable<CachedItem> cached = CachedItem::fromPath(path);
+	if (cached.has_value()) {
+		return cached;
+	}
+	return std::nullopt;
+	
+}
+
+String cache_input::get_path(const String path) {
+	Nullable<CachedItem> item = find_cache(path);
+	if (item.has_value()) {
+		CachedItem cache = item.value();
+		return cache.getPath();
+	}
+	console::info("Cache not found, assuming file has not been cached");
+	return path;
+
 }
 
 bool cache_input::is_our_content_type(const char* p_content_type) {
@@ -46,9 +62,10 @@ bool cache_input::is_our_path(const char* p_path, const char* p_extension) {
 
 service_ptr cache_input::open_v3(const GUID& whatFor, file::ptr hint, const char* path, event_logger::ptr logger, abort_callback& aborter) {
 	service_ptr result;
-
 	if (use_cached()) {
-		result = input_entry::g_open(whatFor, file::ptr(), REDIRECT_PATH, logger, aborter, true);
+		console::info("Caching is enabled, attempting to find cache file");
+		
+		result = input_entry::g_open(whatFor, file::ptr(), get_path(path), logger, aborter, true);
 	}
 	else {
 		result = input_entry::g_open(whatFor, hint, path, logger, aborter, true);

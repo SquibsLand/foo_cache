@@ -163,7 +163,7 @@
       <WarningLevel>Level3</WarningLevel>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <TreatSpecificWarningsAsErrors>4715</TreatSpecificWarningsAsErrors>
-      <AdditionalIncludeDirectories>..;../..;../../wtl/Include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..;../..;../../wtl/Include;../../sqlite</AdditionalIncludeDirectories>
       <FloatingPointModel>Fast</FloatingPointModel>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -335,19 +335,28 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\sqlite\sqlite3.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="cache_download.cpp" />
     <ClCompile Include="cache_input.cpp" />
     <ClCompile Include="contextmenu.cpp" />
+    <ClCompile Include="database.cpp" />
     <ClCompile Include="initquit.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="paths.cpp" />
     <ClCompile Include="PCH.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="preferences.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\sqlite\sqlite3.h" />
+    <ClInclude Include="cached_item.h" />
     <ClInclude Include="cache_download.h" />
     <ClInclude Include="cache_input.h" />
+    <ClInclude Include="database.h" />
+    <ClInclude Include="paths.h" />
     <ClInclude Include="preferences.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="stdafx.h" />

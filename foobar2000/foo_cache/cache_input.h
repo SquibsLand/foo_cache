@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDK/foobar2000.h>
+#include "cached_item.h"
 
 class cache_input : public input_entry_v3 {
 	// Base Methods
@@ -28,8 +29,10 @@ class cache_input : public input_entry_v3 {
 	GUID get_preferences_guid() override { return pfc::guid_null; };
 	bool is_low_merit() override { return false; };
 
-	pfc::string8 find_cache(metadb_handle_ptr handle, bool* exists = nullptr);
-	pfc::string8 find_cache(pfc::string8 path, bool* exists = nullptr);
+	Nullable<CachedItem> find_cache(metadb_handle_ptr handle);
+	Nullable<CachedItem> find_cache(const String path);
+
+	String get_path(const String path);
 
 	pfc::string8 path_to_cache(pfc::string8 path);
 
